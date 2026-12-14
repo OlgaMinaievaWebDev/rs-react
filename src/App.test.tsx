@@ -39,7 +39,7 @@ describe('SearchBar', () => {
     const unitSelect = screen.getByRole('combobox', {
       name: /measurement system/iu,
     });
-    const searchButton = screen.getByRole('button', { name: /search/i });
+    const searchButton = screen.getByRole('button', { name: /search/iu });
 
     await user.type(cityInput, 'London');
     await user.selectOptions(unitSelect, 'imperial');

@@ -1,36 +1,19 @@
-import { useState } from 'react';
-import SearchBar, { type UnitSystem } from './components/SearchBar';
-
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
-
-type SearchQuery = {
-  city: string;
-  units: UnitSystem;
-};
+import SearchBar from './components/SearchBar';
+import { WeatherCard } from './components/WeatherCard';
+import { useWeather } from './hooks/useWeather';
 
 export function App() {
-  const [search, setSearch] = useState<SearchQuery | null>(null);
-
-  function handleSearch(city: string, units: UnitSystem) {
-    setSearch({ city, units });
-  }
+  const { search, weather, isLoading, error, handleSearch } = useWeather();
 
   return (
     <main>
       <h1>Weather Dashboard</h1>
       <SearchBar onSearch={handleSearch} />
 
-      {search && (
-        <p>
-          Searching for {search.city} in {search.units} units
-        </p>
+      {isLoading && <output>Loading weather…</output>}
+      {error && <p role="alert">{error}</p>}
+      {search && weather && !isLoading && (
+        <WeatherCard city={search.city} temperature={weather.temperature_2m} units={search.units} />
       )}
     </main>
   );
