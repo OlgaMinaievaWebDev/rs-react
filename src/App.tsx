@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import SearchBar, { type UnitSystem } from './components/SearchBar';
+
 /**
  * Placeholder starting point.
  *
@@ -6,15 +9,29 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
+
+type SearchQuery = {
+  city: string;
+  units: UnitSystem;
+};
+
 export function App() {
+  const [search, setSearch] = useState<SearchQuery | null>(null);
+
+  function handleSearch(city: string, units: UnitSystem) {
+    setSearch({ city, units });
+  }
+
   return (
     <main>
       <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <SearchBar onSearch={handleSearch} />
+
+      {search && (
+        <p>
+          Searching for {search.city} in {search.units} units
+        </p>
+      )}
     </main>
   );
 }
