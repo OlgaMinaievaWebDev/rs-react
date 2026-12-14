@@ -24,7 +24,7 @@ export function App() {
 
   return (
     <main>
-      <h1>Weather Dashboard — start here</h1>
+      <h1>Weather Dashboard</h1>
       <SearchBar onSearch={handleSearch} />
 
       {search && (

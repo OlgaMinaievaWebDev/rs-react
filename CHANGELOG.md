@@ -35,3 +35,22 @@
 - **Concepts explained:** Callback arguments, state updates and conditional rendering.
 - **TODO:** Confirm the reason for null and verify the submission behavior beyond the starter heading test.
 - **Skills used:** /review
+
+## 2026-12-14 — Netlify deployment and coverage review
+
+- **Did:** Verified the Netlify bundle against the local build and confirmed PR #1 includes the deployment and screenshot. Reproduced the coverage failure.
+- **Options considered:** Netlify, GitHub Pages and Vercel for hosting (docs/TASK.md, Technical Requirements). For tests, compare App integration and isolated SearchBar interactions using the testing links in docs/README.md.
+- **Decision & justification:** The student deployed on Netlify. The hosting rationale and testing strategy are still open.
+- **Concepts explained:** The heading test passes without exercising search submission, unit changes or blank input handling.
+- **TODO:** Choose the first interaction tests and rerun coverage.
+- **Skills used:** /review, /test-ideas
+
+## 2026-12-14 — SearchBar testing strategy
+
+- **Did:** Reviewed the coverage gap and selected a starting test scope.
+- **Options considered:** Test App, isolate SearchBar or combine both. Compared callback checks with visible results using the testing resources in docs/README.md.
+- **Decision & justification:** The student chose isolated SearchBar tests (B). The reason is still open.
+- **Concepts explained:** An isolated callback test cannot detect a broken parent handler.
+- **TODO:** Test submission and remeasure coverage before choosing further cases.
+- **Review:** Ran the student's pasted metric submission test alongside the starter test in a temporary copy. Both passed. Statement coverage reached 64.28%. The new test is not yet in the repository.
+- **Skills used:** /review
