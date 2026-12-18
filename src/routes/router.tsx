@@ -1,12 +1,22 @@
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, redirect } from 'react-router';
 import RootLayout from '../layouts/RootLayout';
 import AboutPage from '../pages/AboutPage';
+import CharactersPage from '../pages/CharactersPage';
+import NotFoundPage from '../pages/NotFoundPage';
 
 export const routes = [
   {
     path: '/',
     Component: RootLayout,
-    children: [{ path: 'about', Component: AboutPage }],
+    children: [
+      {
+        index: true,
+        loader: () => redirect('characters?page=1'),
+      },
+      { path: 'characters', Component: CharactersPage },
+      { path: 'about', Component: AboutPage },
+      { path: '*', Component: NotFoundPage },
+    ],
   },
 ];
 

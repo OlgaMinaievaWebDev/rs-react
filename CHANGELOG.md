@@ -73,3 +73,34 @@
 - **Decision & justification:** The student chose to test navigation through App. Their reason is still open.
 - **Concepts explained:** NavLink exposes active state for styling and marks the current page for assistive technology.
 - **TODO:** Record the reason and replace the starter heading assertion with an About navigation test.
+
+## 2026-12-17 — Catalog entry and navigation
+
+- **Did:** Added the Characters page, a root index loader redirect and page 1 links in the header. Build, lint and formatting passed.
+- **Options considered:** Navigate or a loader redirect. Compared timing, history and Data Mode using [routing resources](docs/router.md#L33).
+- **Decision & justification:** The student implemented a loader redirect. Their reason is still open.
+- **Concepts explained:** The initial redirect can finish after the test first queries the page.
+- **TODO:** Wait for the About link in the navigation test and handle direct visits without a page parameter.
+- **Student’s justification:** I chose redirect() because it fits the createBrowserRouter setup and runs in a loader.
+- **Verification:** The About navigation test now waits for the link with findByRole and passes.
+
+## 2026-12-17 — 404 page within the shared layout
+
+- **Did:** Planned where to render the 404 page for unknown URLs.
+- **Options considered:** A catch-all child of RootLayout or a separate top-level catch-all. Compared navigation visibility and recovery using [Feature 7](docs/TASK.md#L78).
+- **Decision & justification:** I chose a child route because the header will stay visible, so users can recover using the navigation in the header.
+- **Concepts explained:** The layout keeps the header visible while its Outlet renders the matched child.
+- **TODO:** Create NotFoundPage with a recovery link, register the catch-all child and verify unknown URLs on localhost.
+
+## 2026-12-17 — 404 recovery test placement
+
+- **Did:** Planned a second navigation test alongside the About test.
+- **Options considered:** App.test.tsx or NotFoundPage.test.tsx. Compared testing the page alone with testing navigation across routes using [Features 8 and 9](docs/TASK.md#L82).
+- **Decision & justification:** I chose App.test.tsx because we are testing navigation recovery from an unknown URL back to the catalog.
+- **Concepts explained:** A memory router exercises route integration in jsdom. Playwright covers the browser journey separately.
+- **TODO:** Test the recovery link from /home and verify the catalog appears.
+
+## 2026-12-17 — Playwright redirect review
+
+- **Did:** Verified that the new redirect and navigation test passes in Chromium. The starter heading assertion still fails.
+- **Skills used:** /e2e-review

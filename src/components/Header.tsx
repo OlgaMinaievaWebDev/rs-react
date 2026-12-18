@@ -8,12 +8,12 @@ function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link to="/characters" className={styles.brand}>
+        <Link to="/characters?page=1" className={styles.brand}>
           Character Catalog
         </Link>
 
         <nav className={styles.nav} aria-label="Main navigation">
-          <NavLink to="/characters" className={getLinkClassName}>
+          <NavLink to="/characters?page=1" className={getLinkClassName}>
             Characters
           </NavLink>
           <NavLink to="/about" className={getLinkClassName}>
