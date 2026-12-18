@@ -104,3 +104,60 @@
 
 - **Did:** Verified that the new redirect and navigation test passes in Chromium. The starter heading assertion still fails.
 - **Skills used:** /e2e-review
+
+## 2026-12-17 — Character API types
+
+- **Did:** Identified Character, PaginationInfo and CharactersResponse. The updated Playwright redirect test also passed after removal of the obsolete starter test.
+- **Options considered:** Model the full API response or only fields used in the catalog and detail view. Considered maintainability and type safety against [Features 3 and 4](docs/TASK.md#L58).
+- **Decision & justification:** The student chose to model only fields the app uses. Their reason is still open.
+- **Concepts explained:** The info object contains pagination metadata and results holds the character array.
+- **TODO:** Identify the fields for the list and detail view and record the reason for the chosen scope.
+
+## 2026-12-17 — Character list request URL
+
+- **Did:** Planned the URL for paginated character searches.
+- **Options considered:** Template literals with encodeURIComponent or URL and URLSearchParams. Compared readability, optional filters and encoding for [pagination and search](docs/TASK.md#L58).
+- **Decision & justification:** I chose URL and URLSearchParams because I find them easier and cleaner.
+- **Concepts explained:** The URL object's searchParams property provides a URLSearchParams instance for editing the query string.
+- **TODO:** Build the list URL and check it with and without a name filter.
+
+## 2026-12-17 — Empty character searches
+
+- **Did:** Added an empty list response for a 404 with a nonblank name filter.
+- **Options considered:** Empty results or an error fallback. Considered how users recover and change the search in [Feature 5](docs/TASK.md#L70).
+- **Decision & justification:** I chose an empty-results message so the user stays in the flow and can immediately type a new query or click Clear search.
+- **Concepts explained:** A search with no matches and an unknown application route are separate cases.
+- **TODO:** Display the empty state and check how out-of-range filtered pages should behave.
+
+## 2026-12-17 — Invalid pagination
+
+- **Did:** Planned how the catalog loader handles missing or invalid page numbers.
+- **Options considered:** Redirect to page 1, use page 1 internally or show an error. Compared recovery and URL consistency against [Feature 3](docs/TASK.md#L58).
+- **Decision & justification:** I chose a redirect so the address bar updates to `?page=1` and the user automatically recovers to page 1.
+- **Concepts explained:** A redirect updates the visible URL. An internal default alone leaves it unchanged.
+- **TODO:** Decide whether to preserve the name filter during recovery and implement page validation in the loader.
+
+## 2026-12-18 — Character loader data typing
+
+- **Did:** Planned how CharactersPage will type the data it reads from the route.
+- **Options considered:** Supply CharactersResponse explicitly or infer from the loader. Compared duplication and how changes to loader results affect the page using [useLoaderData](https://reactrouter.com/api/hooks/useLoaderData).
+- **Decision & justification:** I chose inference because it derives the type straight from the loader function.
+- **Concepts explained:** TypeScript's typeof can reference the function type without calling it.
+- **TODO:** Apply the generic and verify the inferred type of each character.
+
+## 2026-12-18 — CharacterCard props
+
+- **Did:** Planned how the catalog passes data to each card.
+- **Options considered:** Pass the whole Character object or individual fields. Compared readability, reuse and changes to the card as the list evolves. See [Feature 3](docs/TASK.md#L58).
+- **Decision & justification:** I chose the whole Character object because adding a field already available on the character only requires editing CharacterCard.tsx.
+- **Concepts explained:** The parent can keep passing the same object. A field missing from the shared type still requires a type update.
+- **TODO:** Define the card props and render a card for each list item.
+
+## 2026-12-18 — Character card navigation
+
+- **Did:** Reviewed the first card markup and its link destination.
+- **Options considered:** Link, button or clickable div. Considered navigation semantics and accessibility using [Navigation and Outlet](docs/router.md#L45).
+- **Decision & justification:** The student chose Link. Their reason is still open.
+- **Concepts explained:** Relative destinations resolve from the catalog route. A literal id segment does not identify the clicked character.
+- **TODO:** Use the character ID and preserve the page and search, address the image alternative and connect the card to the list and nested route.
+- **Skills used:** /review, /routing-review

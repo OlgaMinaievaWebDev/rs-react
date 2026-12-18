@@ -1,0 +1,54 @@
+.page {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text-primary, #f5f7fa);
+}
+
+.count {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-text-secondary, #a8b3c1);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gridItem {
+  display: flex;
+}
+
+.gridItem > * {
+  width: 100%;
+}
+
+.emptyMessage {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  font-size: 1.125rem;
+  color: var(--color-text-secondary, #a8b3c1);
+  background-color: var(--color-surface, #161f29);
+  border: 1px solid var(--color-border, #293442);
+  border-radius: 0.75rem;
+}

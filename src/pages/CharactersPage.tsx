@@ -1,5 +1,37 @@
+import { useLoaderData } from 'react-router';
+import CharacterCard from '../components/CharacterCard';
+import type { charactersLoader } from '../routes/loaders';
+import styles from './CharactersPage.module.css';
+
 function CharactersPage() {
-  return <h1>Characters page</h1>;
+  const { info, results } = useLoaderData<typeof charactersLoader>();
+
+  if (results.length === 0) {
+    return (
+      <section className={styles.page}>
+        <output className={styles.emptyMessage}>
+          No characters found. Try a different search.
+        </output>
+      </section>
+    );
+  }
+
+  return (
+    <section className={styles.page}>
+      <header className={styles.header}>
+        <h1 className={styles.title}>Characters</h1>
+        <p className={styles.count}>Total characters: {info.count}</p>
+      </header>
+
+      <ul className={styles.grid}>
+        {results.map((character) => (
+          <li key={character.id} className={styles.gridItem}>
+            <CharacterCard character={character} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
 
 export default CharactersPage;

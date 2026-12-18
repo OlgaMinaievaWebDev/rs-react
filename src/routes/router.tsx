@@ -3,6 +3,7 @@ import RootLayout from '../layouts/RootLayout';
 import AboutPage from '../pages/AboutPage';
 import CharactersPage from '../pages/CharactersPage';
 import NotFoundPage from '../pages/NotFoundPage';
+import { charactersLoader } from './loaders';
 
 export const routes = [
   {
@@ -13,7 +14,11 @@ export const routes = [
         index: true,
         loader: () => redirect('characters?page=1'),
       },
-      { path: 'characters', Component: CharactersPage },
+      {
+        path: 'characters',
+        Component: CharactersPage,
+        loader: charactersLoader,
+      },
       { path: 'about', Component: AboutPage },
       { path: '*', Component: NotFoundPage },
     ],
