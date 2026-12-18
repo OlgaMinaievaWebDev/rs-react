@@ -1,11 +1,17 @@
 import { render, screen } from '@testing-library/react';
-import { App } from './App';
+import userEvent from '@testing-library/user-event';
+import { createMemoryRouter, RouterProvider } from 'react-router';
+import { routes } from './routes/router';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see TASK.md, Feature 8).
-describe('App', () => {
-  it('renders the starting heading', () => {
-    render(<App />);
-    expect(screen.getByRole('heading', { name: /character catalog/iu })).toBeInTheDocument();
-  });
+test('navigates to the About page when clicking the About link', async () => {
+  const user = userEvent.setup();
+  const router = createMemoryRouter(routes, { initialEntries: ['/'] });
+
+  render(<RouterProvider router={router} />);
+
+  const aboutLink = screen.getByRole('link', { name: /about/iu });
+  await user.click(aboutLink);
+
+  expect(aboutLink).toHaveAttribute('aria-current', 'page');
+  expect(screen.getByRole('heading', { name: /about/iu })).toBeInTheDocument();
 });
