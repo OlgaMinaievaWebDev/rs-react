@@ -30,7 +30,7 @@ test('renders the 404 page for an unknown route and navigates back to the catalo
   });
   await user.click(returnLink);
 
+  expect(await screen.findByRole('heading', { name: /characters/iu })).toBeInTheDocument();
   expect(router.state.location.pathname).toBe('/characters');
   expect(router.state.location.search).toBe('?page=1');
-  expect(await screen.findByRole('heading', { name: /characters/iu })).toBeInTheDocument();
 });
