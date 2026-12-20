@@ -161,3 +161,20 @@
 - **Concepts explained:** Relative destinations resolve from the catalog route. A literal id segment does not identify the clicked character.
 - **TODO:** Use the character ID and preserve the page and search, address the image alternative and connect the card to the list and nested route.
 - **Skills used:** /review, /routing-review
+
+## 2026-12-18 — Mocking catalog requests
+
+- **Did:** Identified when the browser and memory routers can start loading catalog data.
+- **Options considered:** Mock fetchCharacters, stub global fetch with Vitest or intercept requests with MSW. Compared test scope, failure simulation and dependencies using the [unit testing resources](docs/README.md#L18).
+- **Decision & justification:** The student chose to stub global fetch with Vitest. Their reason is still open.
+- **Concepts explained:** Importing the routes module also creates the browser router, which can start navigation before a test begins.
+- **TODO:** Record the reason, ensure requests are intercepted before router initialization and restore mocks between tests.
+- **Student’s justification:** I chose to mock global fetch because it lets the tests execute the real application logic.
+
+## 2026-12-20 — Task 2 deployment and submission review
+
+- **Did:** Published the production build to a separate Netlify site with an SPA fallback. Verified the live catalog and a direct nested URL. Captured the catalog screenshot for the PR.
+- **Options considered:** Reviewed the existing unit tests and Playwright redirect test against Features 8 and 9 in docs/TASK.md.
+- **Decision & justification:** Unresolved (not student's call) — Playwright spec organization was not discussed before this review.
+- **Concepts explained:** The 404 recovery test reads the URL before the catalog loader completes. Coverage and test pass status are separate checks.
+- **TODO:** Complete pagination controls, search UI, nested details, mocked network tests and remaining Playwright journeys.
