@@ -2,6 +2,7 @@ import { useLoaderData } from 'react-router';
 import CharacterCard from '../components/CharacterCard';
 import type { charactersLoader } from '../routes/loaders';
 import styles from './CharactersPage.module.css';
+import Pagination from '../components/Pagination';
 
 function CharactersPage() {
   const { info, results } = useLoaderData<typeof charactersLoader>();
@@ -30,6 +31,8 @@ function CharactersPage() {
           </li>
         ))}
       </ul>
+
+      <Pagination info={info} />
     </section>
   );
 }

@@ -178,3 +178,35 @@
 - **Decision & justification:** Unresolved (not student's call) — Playwright spec organization was not discussed before this review.
 - **Concepts explained:** The 404 recovery test reads the URL before the catalog loader completes. Coverage and test pass status are separate checks.
 - **TODO:** Complete pagination controls, search UI, nested details, mocked network tests and remaining Playwright journeys.
+
+## 2026-12-21 — Pagination controls
+
+- **Did:** Planned Previous and Next controls for the catalog.
+- **Options considered:** Previous and Next alone, adding numbered buttons, or adding a page input. Considered clarity and ease of use. See docs/TASK.md Feature 3 and docs/router.md under Hooks.
+- **Decision & justification:** I chose Previous and Next because they are easy to use and avoid confusion.
+- **Concepts explained:** Current page versus total pages, boundary checks and nullable API links.
+- **TODO:** Choose how to detect boundaries, implement the controls and verify that changing pages preserves the search filter.
+
+## 2026-12-21 — Pagination boundaries
+
+- **Did:** Planned to reuse PaginationInfo for the buttons.
+- **Options considered:** Compare page numbers or check nullable API links, weighing calculation and API dependence. Reviewed src/types/character.ts.
+- **Decision & justification:** Chose null checks on info.prev and info.next. The reason is still open.
+- **Concepts explained:** The loader reads the page from the URL. Browser navigation can change that value independently of local state.
+- **TODO:** Clarify what local state would hold and why the student chose null checks.
+
+## 2026-12-21 — Current page in Pagination
+
+- **Did:** Revisited where Pagination will read the current page.
+- **Options considered:** Local state alongside the URL or useSearchParams alone. Considered browser Back behavior. See docs/router.md under Hooks.
+- **Decision & justification:** Chose useSearchParams because it keeps pagination in the URL, shareable and synced with browser history, as explained earlier.
+- **Concepts explained:** Browser Back can change the URL without running a button click handler.
+- **TODO:** Define the info prop and verify navigation preserves the name filter.
+
+## 2026-12-21 — Preserve search filters during pagination
+
+- **Did:** Planned how the page-change handler will update the URL.
+- **Options considered:** Replace all parameters with page alone or copy the current parameters and update page. Considered what happens to name when moving between pages. See docs/router.md under Hooks.
+- **Decision & justification:** Copy the existing parameters and update only page because it preserves active search filters.
+- **Concepts explained:** Replacing the full query string drops omitted parameters.
+- **TODO:** Implement the handler and verify that name survives page changes.
