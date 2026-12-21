@@ -4,6 +4,7 @@ import AboutPage from '../pages/AboutPage';
 import CharactersPage from '../pages/CharactersPage';
 import NotFoundPage from '../pages/NotFoundPage';
 import { charactersLoader } from './loaders';
+import CharacterDetailsPage, { characterDetailsLoader } from '../pages/CharacterDetailsPage';
 
 export const routes = [
   {
@@ -18,6 +19,13 @@ export const routes = [
         path: 'characters',
         Component: CharactersPage,
         loader: charactersLoader,
+        children: [
+          {
+            path: ':id',
+            Component: CharacterDetailsPage,
+            loader: characterDetailsLoader,
+          },
+        ],
       },
       { path: 'about', Component: AboutPage },
       { path: '*', Component: NotFoundPage },

@@ -218,3 +218,61 @@
 - **Decision & justification:** The student used createMemoryRouter with RouterProvider. Their reason is still open.
 - **Concepts explained:** An exact query string assertion also checks parameter order.
 - **TODO:** Cover Prev and single-page results. Mock the network in App tests.
+
+## 2026-12-21 — Catalog and detail layout
+
+- **Did:** Planned the outer layout for the list and nested detail view.
+- **Options considered:** CSS Grid and Flexbox, considering column proportions and the layout with no selection. See docs/TASK.md Feature 4.
+- **Decision & justification:** I chose CSS Grid because I can define exact column proportions on the parent and collapse back to one column when no character is selected.
+- **Concepts explained:** Direct children become grid items. An empty aside can still occupy a column.
+- **TODO:** Group the list and pagination, then verify the layout with and without a selected character.
+
+## 2026-12-21 — Conditional detail panel
+
+- **Did:** Grouped cards and pagination and conditionally rendered the aside using useOutlet.
+- **Options considered:** React Router useOutlet or CSS :has() and :empty. Compared where to control the layout. See docs/router.md under Navigation and Outlet.
+- **Decision & justification:** The student used useOutlet. Their reason is still open.
+- **Concepts explained:** An unmatched child route leaves the list in a single column.
+- **TODO:** Verify the responsive layout and replace the placeholder with loaded character data.
+
+- **Student’s justification:** I chose useOutlet() because it prevents rendering an empty bordered aside when no character is selected.
+
+## 2026-12-21 — Single-character API response and cancellation
+
+- **Did:** Defined the intended return type and cancellation behavior for fetchCharacterById.
+- **Options considered:** Character versus CharactersResponse, based on whether the endpoint returns a single record or a paginated list. Reviewed rapid navigation and the existing API helper.
+- **Decision & justification:** I chose Promise<Character> for one character and AbortSignal to cancel stale in-flight requests on rapid navigation.
+- **Concepts explained:** The router can abort a pending fetch when the loader passes its request signal through the API helper.
+- **TODO:** Implement the helper and connect it to the detail loader.
+
+## 2026-12-21 — Missing character response
+
+- **Did:** Implemented fetchCharacterById with signal forwarding and HTTP error handling.
+- **Options considered:** Return an empty result or throw on a missing ID. Compared the list and detail response types.
+- **Decision & justification:** The student chose to throw a 404 Response. The reason is still open.
+- **Concepts explained:** A route parameter can be undefined even when the API helper requires a string.
+- **TODO:** Validate the ID in the loader and connect the helper to the detail route.
+
+## 2026-12-21 — Invalid detail route IDs
+
+- **Did:** Added ID validation to the detail loader and read its typed result in the page.
+- **Options considered:** Redirect to the list or throw a 404 for invalid IDs. Considered where the user can recover from a bad link.
+- **Decision & justification:** The student chose to throw a 404 before fetching. The reason is still open.
+- **Concepts explained:** Typing useLoaderData does not register the loader with the route.
+- **TODO:** Register the detail loader and handle errors within the panel.
+
+## 2026-12-21 — Closing character details
+
+- **Did:** Registered the detail loader and planned the Close link.
+- **Options considered:** History back or a parent route link preserving search parameters. Considered direct links and switching between characters. See docs/router.md under Navigation and Outlet.
+- **Decision & justification:** I chose a Link to the parent route with search parameters because going back can fail to return to the list after opening a shared URL in a new tab or clicking between characters.
+- **Concepts explained:** The previous history entry and the parent route can be different destinations.
+- **TODO:** Add Close and verify that page and name survive direct entry and character switches.
+
+## 2026-12-21 — Detail loading indicator
+
+- **Did:** Planned pending navigation feedback in CharactersPage.
+- **Options considered:** Global feedback in RootLayout or local feedback in the detail panel. Compared what stays visible and interactive while loading. See docs/router.md under Hooks.
+- **Decision & justification:** I chose the details panel so the list stays visible and interactive while the loading state appears where the new character data will be shown.
+- **Concepts explained:** The current outlet may be empty or still show the previous character while a child loader runs.
+- **TODO:** Detect pending detail destinations and check first selection, switching characters and pagination.

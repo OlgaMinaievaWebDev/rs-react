@@ -52,3 +52,50 @@
   border: 1px solid var(--color-border, #293442);
   border-radius: 0.75rem;
 }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.layoutWithDetails {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.listColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.detailsColumn {
+  position: sticky;
+  top: 1.5rem;
+  background-color: var(--color-surface, #161f29);
+  border: 1px solid var(--color-border, #293442);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+
+@media (max-width: 48rem) {
+  .layoutWithDetails {
+    grid-template-columns: 1fr;
+  }
+
+  .detailsColumn {
+    position: static;
+    order: -1;
+  }
+}
+
+.detailsLoading {
+  display: block;
+  padding: 2rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--color-text-secondary, #a8b3c1);
+}
