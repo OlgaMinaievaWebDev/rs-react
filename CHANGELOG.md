@@ -210,3 +210,11 @@
 - **Decision & justification:** Copy the existing parameters and update only page because it preserves active search filters.
 - **Concepts explained:** Replacing the full query string drops omitted parameters.
 - **TODO:** Implement the handler and verify that name survives page changes.
+
+## 2026-12-21 — Pagination navigation test
+
+- **Did:** Tested Next from page 2 with an active name filter. Coverage reached 83.67% for statements and lines with network access.
+- **Options considered:** MemoryRouter or createMemoryRouter with RouterProvider. Compared setup and URL assertions. See docs/README.md on Vitest and RTL.
+- **Decision & justification:** The student used createMemoryRouter with RouterProvider. Their reason is still open.
+- **Concepts explained:** An exact query string assertion also checks parameter order.
+- **TODO:** Cover Prev and single-page results. Mock the network in App tests.
