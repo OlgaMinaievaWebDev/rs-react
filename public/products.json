@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "75% Aluminum Mechanical Keyboard",
+    "description": "Hot-swappable gasket-mounted mechanical keyboard with tactile switches and PBT double-shot keycaps.",
+    "priceCents": 14999,
+    "category": "Input",
+    "image": "https://picsum.photos"
+  },
+  {
+    "id": 2,
+    "name": "Ergonomic Wireless Mouse",
+    "description": "Ultra-lightweight 63g wireless mouse with a 26K DPI optical sensor and multi-device Bluetooth connectivity.",
+    "priceCents": 8999,
+    "category": "Input",
+    "image": "https://picsum.photos"
+  },
+  {
+    "id": 3,
+    "name": "Wool Felt & Micro-Weave Desk Mat",
+    "description": "900mm x 400mm oversized desk pad with stitched anti-fray edges and a non-slip natural rubber base.",
+    "priceCents": 3450,
+    "category": "Workspace",
+    "image": "https://picsum.photos"
+  },
+  {
+    "id": 4,
+    "name": "Asymmetric Monitor Light Bar",
+    "description": "Glare-free USB-powered task lamp with adjustable color temperature (2700K–6500K) and wireless dial.",
+    "priceCents": 6499,
+    "category": "Lighting",
+    "image": "https://picsum.photos"
+  },
+  {
+    "id": 5,
+    "name": "Anodized Aluminum Laptop Stand",
+    "description": "CNC-machined riser that elevates laptops up to 16 inches to eye level with ventilated cooling cutouts.",
+    "priceCents": 4900,
+    "category": "Workspace",
+    "image": "https://picsum.photos"
+  },
+  {
+    "id": 6,
+    "name": "Braided Coiled USB-C Cable",
+    "description": "Double-sleeved paracord coiled keyboard cable with a detachable 5-pin aviator connector.",
+    "priceCents": 2799,
+    "category": "Accessories",
+    "image": "https://picsum.photos"
+  }
+]
