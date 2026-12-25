@@ -63,3 +63,13 @@
 - **Decision & justification:** Chose a minimum of one and explicit removal. The UX rationale is still open.
 - **Concepts explained:** map preserves unchanged item references. Math.floor handles fractions and Math.max enforces the lower bound.
 - **TODO:** Decide how to handle non-finite inputs and implement addToCart and fetchProducts.
+- **Skills used:** /state-review, /debug-coach
+
+## 2026-12-24 — Separate shop responsibilities
+
+- **Did:** Reviewed `addToCart` and `fetchProducts` and planned the refactor.
+- **Options considered:** Separate initial state, extract API and cart logic, or combine both. Compared test isolation and store resets using the Zustand section of `docs/state-management.md`.
+- **Decision & justification:** I chose a combination of A and B to separate responsibilities and make testing easier.
+- **Concepts explained:** Pure cart functions can run independently of Zustand. TypeScript annotations alone don’t validate JSON.
+- **TODO:** Extract fetching and validation into `api/products.ts` and cart transformations into `utils/cart.ts`. Choose where to define the initial state for resets.
+- **Skills used:** /log-decision
