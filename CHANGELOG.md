@@ -73,3 +73,39 @@
 - **Concepts explained:** Pure cart functions can run independently of Zustand. TypeScript annotations alone don’t validate JSON.
 - **TODO:** Extract fetching and validation into `api/products.ts` and cart transformations into `utils/cart.ts`. Choose where to define the initial state for resets.
 - **Skills used:** /log-decision
+
+## 2026-12-24 — Initial state location
+
+- **Did:** Reviewed the four defaults in `src/store/initialState.ts` against `ShopState`.
+- **Options considered:** Define defaults in the store module or a separate file for reuse in tests.
+- **Decision & justification:** I chose a separate file for the store and test resets to separate responsibilities and make testing easier.
+- **Concepts explained:** Empty arrays can infer as `never[]` without a contextual type.
+- **TODO:** Check the exported type, connect the defaults to the store and format the file.
+- **Skills used:** /state-review
+
+## 2026-12-24 — First cart utility
+
+- **Did:** Verified the named export of `sanitizeQuantity` in `src/utils/cart.ts`.
+- **Options considered:** Start with quantity sanitization or cart array transformations. Considered how to test each independently.
+- **Decision & justification:** I chose `sanitizeQuantity` first because it’s a utility function.
+- **Concepts explained:** A test can call a pure function with a number and check its return value without setting up the store.
+- **TODO:** Format `src/utils/cart.ts` and address the 51-line store callback.
+- **Skills used:** /log-decision, /state-review
+
+## 2026-12-24 — Cart utility return values
+
+- **Did:** Verified that all four cart actions call the array helpers. TypeScript and formatting passed.
+- **Options considered:** Return a cart array or an object shaped like a store update. Compared how much each helper needs to know about the store.
+- **Decision & justification:** Cart transformations should work with arrays so they know nothing about the store’s object structure.
+- **Concepts explained:** Clearing the cart requires no input. The store assigns the returned array to `cart`.
+- **TODO:** Verify cart behavior in tests. The empty products API file still fails lint.
+- **Skills used:** /log-decision, /state-review
+
+## 2026-12-24 — Product response validation
+
+- **Did:** Reviewed the API validation and the store call to `fetchProductsAPI`. TypeScript and lint passed.
+- **Options considered:** A custom type guard or Zod, comparing maintenance and dependency size.
+- **Decision & justification:** I chose `isProduct` because it’s easy to maintain for one flat `Product` type and adds no external dependency.
+- **Concepts explained:** The guard’s JavaScript checks run at runtime. Its TypeScript type predicate helps narrow `unknown` to `Product`.
+- **TODO:** Verify loading and error behavior in tests.
+- **Skills used:** /log-decision, /review

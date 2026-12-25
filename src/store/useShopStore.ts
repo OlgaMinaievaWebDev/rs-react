@@ -1,56 +1,27 @@
 import { create } from 'zustand';
-import type { Product, ShopStore } from '../types/shop';
-
-const sanitizeQuantity = (quantity: number): number => {
-  if (!Number.isFinite(quantity)) return 1;
-  return Math.max(1, Math.floor(quantity));
-};
+import { initialState } from './initialState';
+import { addToCart, clearCart, removeFromCart, updateQuantity } from '../utils/cart';
+import type { ShopStore } from '../types/shop';
+import { fetchProducts as fetchProductsAPI } from '../api/products';
 
 export const useShopStore = create<ShopStore>()((set) => ({
-  products: [],
-  cart: [],
-  isLoading: false,
-  error: null,
+  ...initialState,
 
-  clearCart: () => set({ cart: [] }),
+  clearCart: () => set({ cart: clearCart() }),
 
-  removeFromCart: (productId) =>
-    set((state) => ({
-      cart: state.cart.filter((item) => item.productId !== productId),
-    })),
+  removeFromCart: (productId) => set((state) => ({ cart: removeFromCart(state.cart, productId) })),
 
   updateQuantity: (productId, quantity) =>
     set((state) => ({
-      cart: state.cart.map((item) =>
-        item.productId === productId ? { ...item, quantity: sanitizeQuantity(quantity) } : item,
-      ),
+      cart: updateQuantity(state.cart, productId, quantity),
     })),
 
-  addToCart: (productId) =>
-    set((state) => {
-      const existingItem = state.cart.find((item) => item.productId === productId);
-
-      if (existingItem) {
-        return {
-          cart: state.cart.map((item) =>
-            item.productId === productId ? { ...item, quantity: item.quantity + 1 } : item,
-          ),
-        };
-      }
-
-      return {
-        cart: [...state.cart, { productId, quantity: 1 }],
-      };
-    }),
+  addToCart: (productId) => set((state) => ({ cart: addToCart(state.cart, productId) })),
 
   fetchProducts: async () => {
     set({ isLoading: true, error: null });
     try {
-      const response = await fetch('/products.json');
-      if (!response.ok) {
-        throw new Error(`Failed to fetch products (${response.status})`);
-      }
-      const data: Product[] = await response.json();
+      const data = await fetchProductsAPI();
       set({ products: data, isLoading: false });
     } catch (err) {
       set({
