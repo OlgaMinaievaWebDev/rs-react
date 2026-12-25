@@ -109,3 +109,12 @@
 - **Concepts explained:** The guard’s JavaScript checks run at runtime. Its TypeScript type predicate helps narrow `unknown` to `Product`.
 - **TODO:** Verify loading and error behavior in tests.
 - **Skills used:** /log-decision, /review
+
+## 2026-12-24 — Cart count selector
+
+- **Did:** Verified `selectCartCount` uses `reduce()` and returns 0 for an empty cart and 5 for quantities 3 and 2.
+- **Options considered:** Keep selectors in `useShopStore.ts` or `selectors.ts`. Considered test setup and function length.
+- **Decision & justification:** I chose `src/store/selectors.ts` so I can test selectors without setting up the store.
+- **Concepts explained:** The 50-line warning applies to individual functions. A top-level selector in either file sits outside the store callback.
+- **TODO:** Cover these cases in unit tests.
+- **Skills used:** /log-decision, /state-review
