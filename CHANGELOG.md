@@ -225,3 +225,12 @@
 - **Concepts explained:** Selecting fields to save and validating restored values are separate concerns.
 - **TODO:** Decide how to handle invalid saved carts and test a browser reload.
 - **Skills used:** /log-decision
+
+## 2026-12-27 — Testing strategy
+
+- **Did:** Defined what each test layer covers and measured the baseline.
+- **Options considered:** Pure functions, store actions, or a combination of utility, selector, store, and component tests. Compared isolation, duplication and confidence using the testing resources in `docs/README.md`.
+- **Decision & justification:** I’ll test detailed business logic and edge cases in isolation, use store tests for integration, and check user-visible behavior in components. This avoids duplication and keeps tests maintainable.
+- **Concepts explained:** Passing tests can still leave entire functions untested.
+- **TODO:** Cover store integration. With clearCart covered, all 36 tests passed with 84.78% statement coverage.
+- **Skills used:** /log-decision, /review
