@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { App } from './App';
 import { fetchProducts } from './api/products';
 import { useShopStore } from './store/useShopStore';
+import { ThemeProvider } from './context/theme/ThemeProvider';
 
 vi.mock('./api/products', () => ({
   fetchProducts: vi.fn(),
@@ -31,7 +32,11 @@ describe('App', () => {
       },
     ]);
 
-    render(<App />);
+    render(
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>,
+    );
 
     expect(
       await screen.findByRole('heading', {

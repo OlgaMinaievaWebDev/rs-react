@@ -198,3 +198,12 @@
 - **Concepts explained:** Semantic status messages and retry callbacks.
 - **TODO:** Expand coverage beyond the catalogue heading. The updated unit test and Playwright smoke test passed.
 - **Skills used:** /review, /log-decision, /e2e-review
+
+## 2026-12-27 — Theme toggle review
+
+- **Did:** Reviewed the provider, toggle, dark theme variables and tests. After the import and subscription fixes, all three toggle tests and the catalogue test passed.
+- **Options considered:** Reviewed the existing subscriptions in App and ThemeToggle against the earlier component composition decision.
+- **Decision & justification:** Revisited independent state subscriptions for the header controls.
+- **Concepts explained:** A relative import starts in the importing file's directory. Context changes also update consumers that ignore the returned values.
+- **TODO:** Format ThemeProvider.tsx and ThemeToggle.test.tsx.
+- **Skills used:** /state-review

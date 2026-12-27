@@ -23,6 +23,17 @@
   box-sizing: border-box;
 }
 
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-primary: #2563eb;
+  --color-background: #0f172a;
+  --color-surface: #1e293b;
+  --color-text: #f1f5f9;
+  --color-muted: #94a3b8;
+  --color-border: #334155;
+}
+
 body {
   margin: 0;
   min-width: 320px;
