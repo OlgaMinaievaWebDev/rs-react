@@ -118,3 +118,47 @@
 - **Concepts explained:** The 50-line warning applies to individual functions. A top-level selector in either file sits outside the store callback.
 - **TODO:** Cover these cases in unit tests.
 - **Skills used:** /log-decision, /state-review
+
+## 2026-12-26 — Cart subtotal with missing products
+
+- **Did:** Planned `selectCartTotal` using `reduce()` and `find()`.
+- **Options considered:** Skip missing products, return `null`, or return zero until all prices are available.
+- **Decision & justification:** I chose to skip missing products so the selector returns a number during loading and preserves the subtotal for available items when products leave the catalog.
+- **Concepts explained:** `find()` can return `undefined`. A subtotal may include fewer items than the cart count.
+- **TODO:** Implement the selector and check empty, partially loaded, and complete carts.
+- **Skills used:** /log-decision, /state-review
+
+## 2026-12-26 — Cart display items
+
+- **Did:** Defined the flat fields for `selectCartItems` and when the UI shows the subtotal.
+- **Options considered:** Flat or nested product data, with calculations in the selector or component.
+- **Decision & justification:** I chose a flat view model tailored to the UI. The selector always calculates the subtotal so the component handles presentation.
+- **Concepts explained:** The UI shows the subtotal only when quantity exceeds one.
+- **TODO:** Decide how to display a cart item when its product is unavailable.
+- **Skills used:** /log-decision
+
+## 2026-12-26 — Unavailable cart items
+
+- **Did:** Defined how `selectCartItems` should handle missing products and loading.
+- **Options considered:** Hide or show missing items, use zero or `null` for unknown prices, and show or withhold rows while loading.
+- **Decision & justification:** I’ll keep unavailable items visible so users can remove them, use `null` so an unknown price doesn’t look free, and return `[]` while loading to avoid flashing false warnings.
+- **Concepts explained:** `isLoading` is also false before the first request and after a failure.
+- **TODO:** Allow both availability values and distinguish a successful fetch from an unstarted or failed one.
+- **Skills used:** /log-decision, /state-review
+
+## 2026-12-27 — Request status naming
+
+- **Did:** Selected names for the existing four-value request type and property.
+- **Options considered:** Keep `hasLoaded` and `isLoading` or use `RequestStatus` and `status`.
+- **Decision & justification:** Requested `RequestStatus` and `status` because the previous names sound like booleans.
+- **Concepts explained:** Renaming a field does not convert boolean assignments to string literals.
+- **TODO:** Finish the request transitions and explain the choice of four states.
+
+## 2026-12-27 — Product request states
+
+- **Did:** Implemented four product request states. Verified success and failure transitions with mocked responses and confirmed the build passed.
+- **Options considered:** Boolean flags or a single request status.
+- **Decision & justification:** I chose four states because loading products involves several distinct stages.
+- **Concepts explained:** `idle`, `success`, and `error` all mean no request is running, but each tells the UI something different.
+- **TODO:** Add unit tests for request transitions.
+- **Skills used:** /log-decision

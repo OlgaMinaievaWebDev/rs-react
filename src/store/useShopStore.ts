@@ -19,14 +19,14 @@ export const useShopStore = create<ShopStore>()((set) => ({
   addToCart: (productId) => set((state) => ({ cart: addToCart(state.cart, productId) })),
 
   fetchProducts: async () => {
-    set({ isLoading: true, error: null });
+    set({ status: 'loading', error: null });
     try {
       const data = await fetchProductsAPI();
-      set({ products: data, isLoading: false });
+      set({ products: data, status: 'success' });
     } catch (err) {
       set({
         error: err instanceof Error ? err.message : 'Unknown error',
-        isLoading: false,
+        status: 'error',
       });
     }
   },

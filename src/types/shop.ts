@@ -12,10 +12,11 @@ export interface CartItem {
   quantity: number;
 }
 
+export type RequestStatus = 'idle' | 'loading' | 'success' | 'error';
 export interface ShopState {
   products: Product[];
   cart: CartItem[];
-  isLoading: boolean;
+  status: RequestStatus;
   error: string | null;
 }
 
@@ -28,3 +29,12 @@ export interface ShopActions {
 }
 
 export type ShopStore = ShopState & ShopActions;
+
+export interface CartDisplayItem {
+  productId: number;
+  name: string;
+  priceCents: number | null;
+  quantity: number;
+  subtotalCents: number | null;
+  isAvailable: boolean;
+}
