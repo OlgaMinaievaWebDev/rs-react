@@ -162,3 +162,39 @@
 - **Concepts explained:** `idle`, `success`, and `error` all mean no request is running, but each tells the UI something different.
 - **TODO:** Add unit tests for request transitions.
 - **Skills used:** /log-decision
+
+## 2026-12-27 — Shop UI and styling
+
+- **Did:** Chose a modern tech store style with blue accents and simple product cards.
+- **Options considered:** Minimalist, modern tech, premium electronics, or gaming styles. Compared global CSS, CSS Modules, and a combination for design time and maintainability.
+- **Decision & justification:** I want to focus on React. Global CSS handles shared styles and theme variables, while CSS Modules keep component styles isolated and easier to maintain.
+- **Concepts explained:** Components can use shared theme variables in their own CSS Modules.
+- **TODO:** Format global.css and build the header.
+- **Skills used:** /log-decision, /review
+
+## 2026-12-27 — Header composition
+
+- **Did:** Created `Header`, `ThemeToggle`, and `CartButton` with CSS Modules. Verified the cart count updates after adding, changing quantity and clearing.
+- **Options considered:** A single header component or separate components.
+- **Decision & justification:** I chose composition to separate layout, theme, and cart responsibilities and allow independent state subscriptions.
+- **Concepts explained:** Component composition, selective subscriptions, and accessible button names.
+- **TODO:** Connect the theme toggle and cart flyout, then build `ProductCard` and `ProductList`.
+- **Skills used:** /log-decision, /review, /state-review
+
+## 2026-12-27 — ProductCard props
+
+- **Did:** Defined what `ProductCard` receives from its parent.
+- **Options considered:** Subscribe to `addToCart` inside the card or accept a callback through props.
+- **Decision & justification:** I chose `product` and `onAddToCart` props to keep the card independent of Zustand, reusable, and easy to unit-test.
+- **Concepts explained:** A test can pass a callback and check what the card sends when clicked.
+- **TODO:** Define the props and build the card.
+- **Skills used:** /log-decision
+
+## 2026-12-27 — Product list status
+
+- **Did:** Extracted `ProductListStatus` and used `<output>` for loading.
+- **Options considered:** Render request states inline or pass them to a separate component.
+- **Decision & justification:** I separated presentation from store logic to stay within the 50-line limit and kept the component independent of Zustand for easier testing and maintenance.
+- **Concepts explained:** Semantic status messages and retry callbacks.
+- **TODO:** Expand coverage beyond the catalogue heading. The updated unit test and Playwright smoke test passed.
+- **Skills used:** /review, /log-decision, /e2e-review

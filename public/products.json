@@ -5,7 +5,7 @@
     "description": "Hot-swappable gasket-mounted mechanical keyboard with tactile switches and PBT double-shot keycaps.",
     "priceCents": 14999,
     "category": "Input",
-    "image": "https://picsum.photos"
+    "image": "/images/Minimalist Purple-Glow Mechanical Keyboard-1.png"
   },
   {
     "id": 2,
@@ -13,7 +13,7 @@
     "description": "Ultra-lightweight 63g wireless mouse with a 26K DPI optical sensor and multi-device Bluetooth connectivity.",
     "priceCents": 8999,
     "category": "Input",
-    "image": "https://picsum.photos"
+    "image": "/images/Sleek Ergonomic Wireless Mouse-2.png"
   },
   {
     "id": 3,
@@ -21,7 +21,7 @@
     "description": "900mm x 400mm oversized desk pad with stitched anti-fray edges and a non-slip natural rubber base.",
     "priceCents": 3450,
     "category": "Workspace",
-    "image": "https://picsum.photos"
+    "image": "/images/Charcoal Felt Desk Mat Rolled Edge-3.png"
   },
   {
     "id": 4,
@@ -29,7 +29,7 @@
     "description": "Glare-free USB-powered task lamp with adjustable color temperature (2700K–6500K) and wireless dial.",
     "priceCents": 6499,
     "category": "Lighting",
-    "image": "https://picsum.photos"
+    "image": "/images/Matte Black Monitor Light Bar and Control Dial-4.png"
   },
   {
     "id": 5,
@@ -37,7 +37,7 @@
     "description": "CNC-machined riser that elevates laptops up to 16 inches to eye level with ventilated cooling cutouts.",
     "priceCents": 4900,
     "category": "Workspace",
-    "image": "https://picsum.photos"
+    "image": "/images/Silver Laptop Stand with Ventilation Slots-5.png"
   },
   {
     "id": 6,
@@ -45,6 +45,6 @@
     "description": "Double-sleeved paracord coiled keyboard cable with a detachable 5-pin aviator connector.",
     "priceCents": 2799,
     "category": "Accessories",
-    "image": "https://picsum.photos"
+    "image": "/images/Braided Coiled Keyboard Cable with Aviator Connector-6.png"
   }
 ]
