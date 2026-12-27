@@ -207,3 +207,21 @@
 - **Concepts explained:** A relative import starts in the importing file's directory. Context changes also update consumers that ignore the returned values.
 - **TODO:** Format ThemeProvider.tsx and ThemeToggle.test.tsx.
 - **Skills used:** /state-review
+
+## 2026-12-27 — Cart persistence review
+
+- **Did:** Verified cart-only storage and restoration of quantity 3 in isolated storage. A saved null cart caused the count selector to throw.
+- **Options considered:** Reviewed Zustand persist and partialize against the earlier choice to keep stored data compact.
+- **Decision & justification:** Revisited the choice to save only product IDs and quantities to avoid stale product data.
+- **Concepts explained:** Filtering writes does not validate restored data.
+- **TODO:** Decide how to handle invalid saved carts and test a browser reload.
+- **Skills used:** /state-review
+
+## 2026-12-27 — Store-level cart persistence
+
+- **Did:** Documented how the store saves and restores the cart.
+- **Options considered:** Zustand `persist` or a custom React effect. Compared lifecycle dependencies, boilerplate, and control over saved fields.
+- **Decision & justification:** I chose `persist` because the cart is global state. It saves and restores the cart independently of React’s lifecycle, reduces boilerplate, and lets me save only the cart with `partialize`.
+- **Concepts explained:** Selecting fields to save and validating restored values are separate concerns.
+- **TODO:** Decide how to handle invalid saved carts and test a browser reload.
+- **Skills used:** /log-decision
